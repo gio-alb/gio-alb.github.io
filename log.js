@@ -5,7 +5,7 @@ window.PALLINO_LOG = [
   ["2d3db1f", "2026-12-28", "Pallino 1.4 submitted to App Store review for Mac, iPhone and iPad"],
   ["b6bfc3d", "2026-12-26", "Pallino Museum: your golden and rainbow Pallinos on pedestals, the rarest one under the spotlight"],
   ["715adf3", "2026-12-08", "Pallino 1.3 submitted to App Store review for Mac, iPhone and iPad"],
-  ["7218e9d", "2026-12-08", "\"already started?\": forgot to start the timer? get back up to 10 minutes you already worked"],
+  ["7218e9d", "2026-12-08", "Already started? If you forgot the timer, get back up to 10 minutes you already worked"],
   ["5231744", "2026-11-14", "menus and system highlights now use Pallino's indigo instead of coral"],
   ["b4dd601", "2026-11-10", "Pallino 1.2 (Christmas) submitted to App Store review for Mac, iPhone and iPad"],
   ["0f3cef0", "2026-11-10", "Christmas: reindeer, elf and Santa join the characters, plus a holiday icon"],
@@ -54,16 +54,14 @@ window.PALLINO_LOG = [
 (function () {
   const list = document.querySelector("ul.log");
   if (!list) return;
-  const limit = Number(list.dataset.limit) || window.PALLINO_LOG.length;
-  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  list.innerHTML = window.PALLINO_LOG.slice(0, limit).map(([hash, date, msg], i) =>
-    `<li${i === 0 ? ' class="head"' : ""}><span class="hash">${hash}</span>` +
-    `<span class="date">${date}</span><span class="msg">${esc(msg)}</span></li>`
-  ).join("");
-  const more = document.querySelector(".log-more");
-  if (more && list.dataset.limit) {
-    const rest = window.PALLINO_LOG.length - limit;
-    if (rest > 0) more.textContent = `see all ${window.PALLINO_LOG.length} commits`;
-    else more.remove();
+  const all = window.PALLINO_LOG, limit = Number(list.dataset.limit) || all.length;
+  const day = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  for (const [, date, msg] of all.slice(0, limit)) {
+    const li = document.createElement("li"), time = document.createElement("time"), text = document.createElement("span");
+    time.dateTime = date; time.textContent = day(date);
+    text.textContent = msg[0].toUpperCase() + msg.slice(1);
+    li.append(time, text); list.append(li);
   }
+  const more = document.querySelector(".log-more");
+  if (more) more.textContent = `See all ${all.length} updates`;
 })();

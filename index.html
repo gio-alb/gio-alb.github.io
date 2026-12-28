@@ -3,293 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gioalberodev</title>
-<meta name="description" content="gioalberodev: small, careful apps for Mac, iPhone and iPad by Giovanni Albero.">
+<title>gioalberodev: small apps by Giovanni Albero</title>
+<meta name="description" content="Small, careful apps by Giovanni Albero, from Italy. The first is Pallino, a free Pomodoro timer for Mac, iPhone and iPad with a chick who builds himself while you focus.">
+<link rel="canonical" href="https://gio-alb.github.io/">
 <link rel="icon" href="img/favicon.png">
-<style>
-  :root {
-    --bg: #ffffff;
-    --ink: #1E2148;
-    --soft: #8A8DA8;
-    --line: #E6E7F0;
-    --card: #F6F7FB;
-    --ghost: #E9EAF2;
-    --accent: #4B4EFC;
-    --coral: #FF6B57;
-    --yellow: #FFC531;
-    --violet: #8B5CF6;
-    --sky: #38BDF8;
-    --mint: #34D399;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0E0F1E;
-      --ink: #E9EAF6;
-      --soft: #8C8FAE;
-      --line: #23253D;
-      --card: #16182C;
-      --ghost: #24263D;
-      --accent: #8F91FF;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 15px/1.65 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  main { max-width: 780px; margin: 0 auto; padding: 56px 16px 64px; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .soft { color: var(--soft); }
-
-  .dots { display: flex; gap: 7px; margin-bottom: 26px; }
-  .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
-  .dots i:nth-child(1) { background: var(--coral); }
-  .dots i:nth-child(2) { background: var(--yellow); }
-  .dots i:nth-child(3) { background: var(--mint); }
-
-  .hero { display: flex; align-items: center; gap: 28px; }
-  .hero-text { flex: 1; min-width: 0; }
-  h1 { font-size: 32px; margin: 0; letter-spacing: -0.5px; }
-  h1 .cursor { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 4px;
-    background: var(--accent); vertical-align: -0.15em; animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .tagline { margin: 10px 0 0; }
-  .me { margin: 10px 0 0; color: var(--soft); }
-  #pallino-live { width: 168px; height: 168px; flex: none; cursor: pointer; }
-  .hint { font-size: 12px; color: var(--soft); text-align: center; margin-top: 2px; }
-
-  .block { margin-top: 48px; }
-  .prompt { color: var(--soft); margin: 0 0 12px; overflow-wrap: anywhere; }
-  .prompt b { color: var(--accent); font-weight: 600; }
-  .prompt::before { content: "~/gioalberodev $ "; color: var(--mint); }
-
-  .project {
-    border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 18px;
-    padding: 22px;
-  }
-  .head { display: flex; gap: 16px; align-items: center; }
-  .head img { width: 64px; height: 64px; border-radius: 15px; flex: none; }
-  .head h2 { margin: 0; font-size: 20px; }
-  .head p { margin: 2px 0 0; color: var(--soft); }
-  .status { margin: 16px 0 0; font-size: 13.5px; }
-  .status .k { color: var(--soft); }
-  .status .on { color: var(--mint); }
-  .status .wip { color: var(--yellow); }
-  .features { list-style: none; padding: 0; margin: 16px 0 0; }
-  .features li { padding-left: 1.4em; text-indent: -1.4em; }
-  .features li::before { content: "● "; }
-  .features li:nth-child(5n+1)::before { color: var(--yellow); }
-  .features li:nth-child(5n+2)::before { color: var(--coral); }
-  .features li:nth-child(5n+3)::before { color: var(--violet); }
-  .features li:nth-child(5n+4)::before { color: var(--sky); }
-  .features li:nth-child(5n+5)::before { color: var(--mint); }
-  .shots { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 18px; align-items: end; }
-  .shots img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
-  .shots .phone { width: 150px; border-radius: 22px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
-  .links a::before { content: "→ "; color: var(--soft); }
-
-  .log { list-style: none; padding: 0; margin: 0; font-size: 14px; }
-  .log li { display: grid; grid-template-columns: 7.5ch 11ch 1fr; gap: 12px; padding: 2px 0; }
-  .log .hash { color: var(--yellow); }
-  .log .date { color: var(--soft); }
-  .log li.head .msg::after { content: "  (HEAD)"; color: var(--mint); }
-  .log-more { display: inline-block; margin-top: 10px; font-size: 14px; }
-  .log-more::before { content: "→ "; color: var(--soft); }
-
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .stat { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); }
-  .stat b { display: block; font-size: 22px; }
-  .stat span { font-size: 12.5px; color: var(--soft); }
-
-  ul.plain { list-style: none; padding: 0; margin: 0; }
-  ul.plain li::before { content: "– "; color: var(--soft); }
-  ul.plain li.ok::before { content: "✓ "; color: var(--mint); }
-
-  footer { margin-top: 56px; color: var(--soft); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; }
-
-  @media (max-width: 600px) {
-    main { padding-top: 32px; }
-    .hero { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
-    #pallino-live { width: 128px; height: 128px; }
-    .hint { text-align: left; }
-    h1 { font-size: 26px; }
-    .shots { grid-template-columns: 1fr; }
-    .shots .phone { width: 46%; justify-self: center; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .log li { grid-template-columns: 7.5ch 1fr; }
-    .log .date { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { h1 .cursor { animation: none; } }
-</style>
+<meta name="theme-color" content="#4B4EFC">
+<meta name="apple-itunes-app" content="app-id=6826136435">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gio-alb.github.io/">
+<meta property="og:title" content="Small apps, grown dot by dot">
+<meta property="og:description" content="Meet Pallino, a free Pomodoro timer with a chick who builds himself while you focus.">
+<meta property="og:image" content="https://gio-alb.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <div class="dots"><i></i><i></i><i></i></div>
 
-  <header class="hero">
-    <div class="hero-text">
-      <h1>gioalberodev<span class="cursor"></span></h1>
-      <p class="tagline">Small, careful apps for Mac, iPhone and iPad.</p>
-      <p class="me">I'm Giovanni, from Italy. I'm not a developer by trade: I just enjoy building the little apps I wish existed, and sweating every detail.</p>
-    </div>
+<header class="hero">
+  <nav aria-label="Main">
+    <a href="./">gioalberodev</a>
+    <a class="opt" href="#try">Try it</a>
+    <a class="opt" href="#friends">Characters</a>
+    <a href="#news">Updates</a>
+    <a href="#hello">Contact</a>
+  </nav>
+  <div class="hero-in">
     <div>
-      <canvas id="pallino-live" width="336" height="336" aria-label="Pallino, the dotted chick, building himself dot by dot"></canvas>
-      <div class="hint">click me</div>
+      <h1>Small apps, grown dot by dot</h1>
+      <p>I'm Giovanni, from Italy. My first app is Pallino, a Pomodoro timer for Mac, iPhone and iPad with a chick who builds himself while you focus.</p>
+      <div class="acts">
+        <a class="btn" href="https://apps.apple.com/app/id6826136435">Get Pallino, it's free</a>
+        <a href="#try">Try a session here</a>
+      </div>
     </div>
-  </header>
+    <button id="poke" aria-label="Pallino, a yellow chick made of dots. Press to make him run away">
+      <canvas id="big"></canvas>
+      <noscript><img src="img/chick.webp" width="900" height="900" alt="Pallino, a yellow chick made of dots"></noscript>
+    </button>
+  </div>
+</header>
 
-  <section class="block">
-    <p class="prompt"><b>ls</b> projects/</p>
-    <article class="project" id="pallino">
-      <div class="head">
-        <img src="img/pallino-icon.png" alt="Pallino app icon">
-        <div>
-          <h2>Pallino</h2>
-          <p>A Pomodoro timer that grows while you focus.</p>
-        </div>
+<main>
+<section class="chapter" id="try" data-state="ready">
+  <div id="fill"></div>
+  <div>
+    <h2 class="rise">Give him 25 seconds</h2>
+    <p class="rise" style="--w:80ms">Press start and just stay here. He grows from his feet to his crest, exactly as he does in the app, where a session usually takes 25 minutes.</p>
+    <p class="rise" style="--w:160ms">Stop halfway and he runs away. Finish and he joins your nest. One in ten is born golden, and three in a hundred come out in rainbow.</p>
+    <fieldset id="who" class="rise" style="--w:240ms">
+      <legend>Who are you growing?</legend>
+      <div>
+        <label><input type="radio" name="who" value="chick" checked><canvas data-id="chick"></canvas>Chick</label>
+        <label><input type="radio" name="who" value="cat"><canvas data-id="cat"></canvas>Cat</label>
+        <label><input type="radio" name="who" value="whale"><canvas data-id="whale"></canvas>Whale</label>
+        <label><input type="radio" name="who" value="dog"><canvas data-id="dog"></canvas>Dog</label>
       </div>
-      <p class="status">
-        <span class="k">macOS</span> <a class="on" href="https://apps.apple.com/app/id6826136435">● on the Mac App Store</a> &nbsp;
-        <span class="k">iPhone &amp; iPad</span> <a class="on" href="https://apps.apple.com/app/id6826136435">● on the App Store</a>
-      </p>
-      <ul class="features">
-        <li>Pallino builds himself one dot at a time while you focus, feet first, crest last</li>
-        <li>quit halfway and he runs away: no Pallino in your nest today</li>
-        <li>every session hatches one; 10% are golden, 3% rainbow</li>
-        <li>daily goals and streaks unlock the cat, the whale and the dog</li>
-        <li>lives in the menu bar on Mac, in the Dynamic Island on iPhone</li>
-        <li>your nest syncs through your own iCloud, no account needed</li>
-      </ul>
-      <div class="shots">
-        <img src="img/pallino-mac-1.jpg" alt="Pallino on Mac: the menu bar panel">
-        <img class="phone" src="img/pallino-iphone.jpg" alt="Pallino on iPhone while focusing">
-      </div>
-      <div class="links">
-        <a href="https://apps.apple.com/app/id6826136435">app store</a>
-        <a href="https://gio-alb.github.io/pallino-app/">support</a>
-        <a href="https://gio-alb.github.io/pallino-app/privacy.html">privacy</a>
-      </div>
-    </article>
-  </section>
+    </fieldset>
+  </div>
+  <div class="panel" data-ui>
+    <canvas id="grow" role="img" aria-label="Pallino, growing during the session"></canvas>
+    <p id="say" role="status">Ready when you are</p>
+    <div id="clock" role="timer">00:25</div>
+    <button class="btn" id="go">Start</button>
+    <div class="tray"><ul id="nest" aria-label="Your nest"><li></li><li></li><li></li><li></li><li></li><li></li></ul><span id="count">0/6</span></div>
+  </div>
+</section>
 
-  <section class="block">
-    <p class="prompt"><b>git log</b> --oneline pallino</p>
-    <ul class="log" data-limit="6"></ul>
-    <a class="log-more" href="log.html">see all commits</a>
-  </section>
+<section class="wall" id="friends">
+  <div class="wall-head">
+    <h2>Meet the rest</h2>
+    <p>Reach your daily goal a few days in a row and someone new moves in. Three of them only come for Christmas.</p>
+  </div>
+  <button class="tile" data-id="chick" style="--bg:#4B4EFC;--fg:#fff"><canvas></canvas><span><strong>Chick</strong> there from day one</span></button>
+  <button class="tile" data-id="cat" style="--bg:#BAE6FD"><canvas></canvas><span><strong>Cat</strong> after 3 days</span></button>
+  <button class="tile" data-id="whale" style="--bg:#FFC531"><canvas></canvas><span><strong>Whale</strong> after 7 days</span></button>
+  <button class="tile" data-id="dog" style="--bg:#6D3FE0;--fg:#fff"><canvas></canvas><span><strong>Dog</strong> after 14 days</span></button>
+  <button class="tile" data-id="reindeer" style="--bg:#FFB3C9"><canvas></canvas><span><strong>Reindeer</strong> from 1 December</span></button>
+  <button class="tile" data-id="elf" style="--bg:#FFC531"><canvas></canvas><span><strong>Elf</strong> 3 days, at Christmas</span></button>
+  <button class="tile" data-id="santa" style="--bg:#34D399"><canvas></canvas><span><strong>Santa</strong> 7 days, at Christmas</span></button>
+</section>
 
-  <section class="block">
-    <p class="prompt"><b>pallino</b> --stats</p>
-    <div class="stats">
-      <div class="stat"><b>4,445</b><span>lines of Swift</span></div>
-      <div class="stat"><b>0</b><span>dependencies</span></div>
-      <div class="stat"><b>13×13</b><span>dots per character</span></div>
-      <div class="stat"><b>0</b><span>bytes about you</span></div>
-    </div>
-  </section>
+<section class="chapter" id="places">
+  <h2 class="rise">Where he lives</h2>
+  <ul>
+    <li class="on"><button aria-pressed="true">Mac menu bar</button><p><span>One click opens the panel. The little icon up there fills in with colour as he grows.</span></p>
+      <figure><img src="img/mac.webp" width="717" height="1319" alt="Pallino on Mac: half grown, nine minutes to go"></figure></li>
+    <li><button aria-pressed="false">iPhone</button><p><span>The same chick, bigger, with one large button under your thumb.</span></p>
+      <figure><img src="img/iphone.webp" width="800" height="1741" loading="lazy" alt="Pallino on iPhone during a focus session"></figure></li>
+    <li><button aria-pressed="false">Lock Screen</button><p><span>The time left stays in the Dynamic Island and on the Lock Screen, so the phone can stay down.</span></p>
+      <figure><img src="img/lock.webp" width="800" height="1741" loading="lazy" alt="The Pallino timer on the iPhone Lock Screen"></figure></li>
+    <li><button aria-pressed="false">Your nest</button><p><span>Everyone you raised today, your streak and your week. It syncs through your own iCloud.</span></p>
+      <figure><img src="img/nest.webp" width="800" height="1741" loading="lazy" alt="The nest: today's Pallinos, a four day streak and the week"></figure></li>
+    <li><button aria-pressed="false">iPad</button><p><span>Timer and nest together on one screen, upright or on its side.</span></p>
+      <figure><img src="img/ipad.webp" width="1200" height="1601" loading="lazy" alt="Pallino on iPad, with the nest under the timer"></figure></li>
+  </ul>
+</section>
 
-  <section class="block">
-    <p class="prompt"><b>cat</b> principles.txt</p>
-    <ul class="plain">
-      <li class="ok">no accounts, no ads, no tracking</li>
-      <li class="ok">your data stays on your devices and in your iCloud</li>
-      <li class="ok">simple first: every feature has to earn its place</li>
-      <li class="ok">native apps, built with SwiftUI</li>
+<section class="chapter news" id="news">
+  <div class="news-head">
+    <h2 class="rise">What changed lately</h2>
+    <a class="btn log-more" href="log.html">See every update</a>
+  </div>
+  <ul class="log" data-limit="7"></ul>
+</section>
+
+<section class="chapter about" id="about">
+  <div>
+    <h2 class="rise">Not a developer by trade</h2>
+    <p class="rise" style="--w:80ms">I just enjoy building the little apps I wish existed, and sweating every detail. These are the promises I make for each one.</p>
+    <ul class="vows">
+      <li class="rise" style="--w:120ms">No accounts, no ads, no tracking</li>
+      <li class="rise" style="--w:180ms">Your data stays on your devices and in your iCloud</li>
+      <li class="rise" style="--w:240ms">Simple first: every feature has to earn its place</li>
+      <li class="rise" style="--w:300ms">Native apps, built with SwiftUI, with zero dependencies</li>
     </ul>
-  </section>
-
-  <section class="block">
-    <p class="prompt"><b>contact</b></p>
-    <ul class="plain">
-      <li>mail: <a href="mailto:giovannialbero@gmail.com">giovannialbero@gmail.com</a></li>
-      <li>github: <a href="https://github.com/gio-alb">gio-alb</a></li>
-    </ul>
-  </section>
-
-  <footer>© 2026 Giovanni Albero · handwritten HTML, no frameworks, no trackers</footer>
+  </div>
+  <figure>
+    <div id="code" role="img" aria-label="The chick as written in the code: a grid of 13 by 13 letters, each one a coloured dot"></div>
+    <figcaption>This is the chick as he is written in the code, thirteen rows of thirteen letters. Every y becomes a yellow dot, and the only k is his eye.</figcaption>
+  </figure>
+</section>
 </main>
 
-<script>
-// Pallino dal vivo: la stessa griglia 13x13 dell'app. Si costruisce dai piedi alla cresta,
-// balla, poi ricomincia. Cliccandolo scappa (i pallini cadono) e poi rinasce.
-(function () {
-  const grid = ["......r.v....", ".....rovs....", "....yyyyyy...", "...yyyyyyyy..", "..yyyyyyykyy.",
-                "..yyyyyyycyoo", ".yyyyyyyyyyo.", ".yywwwyyyyyy.", ".yywwwwyyyyy.", "..yywwwyyyy..",
-                "...yyyyyyy...", ".....p..p....", "....pp.pp...."];
-  const colors = { y: "#FFC531", w: "#FF9F1C", p: "#FF9F1C", o: "#FF6B57", r: "#FF6B57",
-                   v: "#8B5CF6", s: "#38BDF8", c: "#FF8FB1", k: "#1E2148" };
-  const dots = [];
-  grid.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") dots.push({ x, y, ch }); }));
-  // ordine di crescita: dal basso verso l'alto, l'occhio sempre visibile
-  const order = dots.filter(d => d.ch !== "k").sort((a, b) => b.y - a.y || a.x - b.x);
+<footer id="hello">
+  <h2 class="rise">Got an idea? Write to me</h2>
+  <a class="mail" href="mailto:giovannialbero@gmail.com">giovannialbero<wbr>@gmail.com</a>
+  <div class="end">
+    <a href="https://apps.apple.com/app/id6826136435">App Store</a>
+    <a href="https://gio-alb.github.io/pallino-app/">Support</a>
+    <a href="https://gio-alb.github.io/pallino-app/privacy.html">Privacy</a>
+    <a href="https://github.com/gio-alb">GitHub</a>
+    <span>© 2026 Giovanni Albero, Italy</span>
+  </div>
+  <canvas id="crowd" role="img" aria-label="All the characters in a row, waving goodbye"></canvas>
+</footer>
 
-  const canvas = document.getElementById("pallino-live");
-  const ctx = canvas.getContext("2d");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const S = canvas.width, pad = S * 0.08, cell = (S - pad * 2) / 13, r = cell * 0.41;
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-
-  const GROW = 4200, HOLD = 600, DANCE = 1800, FADE = 500;
-  let start = performance.now(), fleeing = null;
-
-  function dot(x, y, color, scale) {
-    if (scale <= 0) return;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(pad + (x + 0.5) * cell, pad + (y + 0.5) * cell, r * scale, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function frame(now) {
-    ctx.clearRect(0, 0, S, S);
-    const ghost = css("--ghost");
-    const eye = matchMedia("(prefers-color-scheme: dark)").matches ? "#E9EAF6" : colors.k;
-
-    if (fleeing) {
-      const t = (now - fleeing) / 1000;
-      dots.forEach((d, i) => {
-        const fall = Math.max(0, t - (i % 9) * 0.03);
-        const dy = 0.5 * 2600 * fall * fall / cell;
-        dot(d.x + fall * 6, d.y + dy, d.ch === "k" ? eye : colors[d.ch], Math.max(0, 1 - fall * 0.8));
-      });
-      if (t > 1.4) { fleeing = null; start = now; }
-      requestAnimationFrame(frame);
-      return;
-    }
-
-    const t = reduce ? GROW + HOLD : (now - start) % (GROW + HOLD + DANCE + FADE);
-    const grown = Math.min(order.length, Math.floor((t / GROW) * order.length));
-    const dancing = t > GROW + HOLD && t < GROW + HOLD + DANCE;
-    const bob = dancing ? Math.sin((t - GROW - HOLD) / 1000 * 7) * 0.35 : 0;
-    const fade = t > GROW + HOLD + DANCE ? 1 - (t - GROW - HOLD - DANCE) / FADE : 1;
-
-    dots.forEach(d => dot(d.x, d.y, ghost, 1));
-    order.forEach((d, i) => {
-      if (i >= grown) return;
-      const age = (t - (i / order.length) * GROW) / 160;
-      const pop = Math.min(1, age) * (age < 1 ? 1.15 : 1);
-      dot(d.x, d.y - bob, colors[d.ch], pop * fade);
-    });
-    dots.filter(d => d.ch === "k").forEach(d => dot(d.x, d.y - bob, eye, 1.12));
-    if (!reduce) requestAnimationFrame(frame);
-  }
-
-  canvas.addEventListener("click", () => {
-    if (reduce || fleeing) return;
-    fleeing = performance.now();
-    document.querySelector(".hint").textContent = "you quit, he ran away!";
-    setTimeout(() => { document.querySelector(".hint").textContent = "click me"; }, 2200);
-  });
-  requestAnimationFrame(frame);
-})();
-</script>
 <script src="log.js"></script>
+<script src="pallino.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
