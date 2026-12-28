@@ -1,6 +1,7 @@
 // Pallino's commit history, newest first. Real commits, messages translated to English.
 // To add an update, put a new line at the top: both the home page and log.html read this list.
 window.PALLINO_LOG = [
+  ["2c6130d", "2026-12-28", "Pallino may ask for a review, only on a good day and at most once every 120 days"],
   ["2d3db1f", "2026-12-28", "Pallino 1.4 submitted to App Store review for Mac, iPhone and iPad"],
   ["b6bfc3d", "2026-12-26", "Pallino Museum: your golden and rainbow Pallinos on pedestals, the rarest one under the spotlight"],
   ["715adf3", "2026-12-08", "Pallino 1.3 submitted to App Store review for Mac, iPhone and iPad"],
