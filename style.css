@@ -134,9 +134,7 @@ nav a:first-child { margin-right: auto; font-weight: 900; font-size: 21px; lette
 
 /* 7. Saluti */
 footer { background: var(--indigo); color: #fff; padding: clamp(80px, 9vw, 140px) var(--m) 0; }
-.mail { display: block; font-size: 7.6vw; font-weight: 900; letter-spacing: -.045em; line-height: 1.05; margin: 28px 0 40px; text-decoration: none; }
-.mail:hover { text-decoration: underline; }
-.end { display: flex; flex-wrap: wrap; gap: 10px 30px; font-weight: 700; }
+.end { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px 30px; font-weight: 700; }
 .end span { margin-left: auto; }
 .end a { padding: 6px 0; }
 #crowd { width: 100%; height: clamp(110px, 15vw, 230px); margin-top: clamp(48px, 6vw, 90px); }
@@ -185,7 +183,6 @@ footer { background: var(--indigo); color: #fff; padding: clamp(80px, 9vw, 140px
   #places img { width: auto; height: 150vw; max-height: 660px; object-fit: contain; }
   .log li { grid-template-columns: 1fr; padding: 16px 18px; }
   .about { grid-template-columns: 1fr; }
-  .mail { font-size: 12.4vw; }
   .end { flex-direction: column; gap: 4px; }
   .end span { margin: 12px 0 0; }
 }
